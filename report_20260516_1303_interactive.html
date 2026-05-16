@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>UAE Tender Intelligence — 16 May 2026</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+          background: #F0F2F5; color: #111; min-height: 100vh; }
+
+  /* ── Header ── */
+  .hdr { background: linear-gradient(135deg,#0D2B55 0%,#1A5FA8 60%,#2E86DE 100%);
+          padding: 28px 32px 24px; }
+  .hdr-title { color:#fff; font-size:22px; font-weight:700; margin-bottom:4px; }
+  .hdr-sub   { color:rgba(255,255,255,.75); font-size:13px; margin-bottom:20px; }
+
+  /* ── Stat pills ── */
+  .stats { display:flex; gap:10px; flex-wrap:wrap; }
+  .stat  { background:rgba(255,255,255,.15); border-radius:10px;
+            padding:10px 18px; text-align:center; min-width:90px; }
+  .stat-n { color:#fff; font-size:24px; font-weight:700; line-height:1; }
+  .stat-l { color:rgba(255,255,255,.7); font-size:11px; margin-top:3px; }
+
+  /* ── Tab strip ── */
+  .tab-shell { background:#fff; border-bottom:1px solid #E4E7EC;
+                padding:0 24px; position:sticky; top:0; z-index:100;
+                box-shadow:0 2px 8px rgba(0,0,0,.06); }
+  .tab-row   { display:flex; gap:4px; overflow-x:auto; padding:10px 0 6px;
+                scrollbar-width:none; }
+  .tab-row::-webkit-scrollbar { display:none; }
+  .tab-sep   { border-top:1px solid #EEE; margin:0; }
+
+  /* Tab button states injected via JS */
+
+  /* ── Body layout ── */
+  .body-wrap { max-width:900px; margin:0 auto; padding:20px 16px 40px; }
+
+  /* ── FTA banner ── */
+  .fta-banner { background:#FEF2F2; border:1px solid #FCA5A5; border-radius:10px;
+                 padding:14px 18px; margin-bottom:18px; }
+  .fta-banner-title { color:#B91C1C; font-size:14px; font-weight:700; margin-bottom:3px; }
+  .fta-banner-sub   { color:#B91C1C; font-size:12px; }
+
+  /* ── Empty state ── */
+  .empty { text-align:center; padding:56px 0; color:#bbb; }
+
+  /* ── Portal table ── */
+  .portal-table { width:100%; border-collapse:collapse; font-size:13px; margin-top:8px; }
+  .portal-table th { background:#F8F9FB; text-align:left; padding:8px 12px;
+                      border-bottom:1px solid #E4E7EC; color:#555; font-weight:600; font-size:12px; }
+  .portal-table td { padding:9px 12px; border-bottom:1px solid #F1F3F6; vertical-align:top; }
+  .portal-table tr:last-child td { border-bottom:none; }
+  .portal-table a { color:#2B5FA5; text-decoration:none; }
+  .portal-table a:hover { text-decoration:underline; }
+
+  /* ── Section boxes ── */
+  .section-box { background:#fff; border:1px solid #E4E7EC; border-radius:12px;
+                  padding:20px 22px; margin-bottom:18px; }
+  .section-label { font-size:12px; font-weight:700; color:#888; text-transform:uppercase;
+                    letter-spacing:.06em; margin-bottom:14px; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════  HEADER  ═══════════════ -->
+<div class="hdr">
+  <div style="max-width:900px;margin:0 auto;">
+    <div class="hdr-title">&#127462;&#127466; UAE Tender Intelligence Report</div>
+    <div class="hdr-sub">16 May 2026 &nbsp;&middot;&nbsp; Scan: 2026-05-16 13:02 GST &nbsp;&middot;&nbsp;
+      BPM &nbsp;|&nbsp; Enterprise Architecture &nbsp;|&nbsp; SAP &nbsp;|&nbsp;
+      HCM &nbsp;|&nbsp; Analytics &nbsp;|&nbsp; AI &amp; Automation</div>
+    <div class="stats">
+      <div class="stat"><div class="stat-n">11</div><div class="stat-l">New Tenders</div></div>
+      <div class="stat"><div class="stat-n" style="color:#86EFAC;">0</div><div class="stat-l">Open / Active</div></div>
+      <div class="stat"><div class="stat-n" style="color:#FCA5A5;">0</div><div class="stat-l">High Priority</div></div>
+      <div class="stat"><div class="stat-n" style="color:#FCD34D;">5</div><div class="stat-l">FTA Tenders</div></div>
+      <div class="stat"><div class="stat-n" style="color:#C4B5FD;">192</div><div class="stat-l">Dupes Skipped</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════  TAB BAR  ═══════════════ -->
+<div class="tab-shell">
+  <div style="max-width:900px;margin:0 auto;">
+
+    <!-- Row 1: Tender Type Tabs -->
+    <div style="font-size:10px;font-weight:700;color:#999;text-transform:uppercase;
+                letter-spacing:.07em;padding-top:8px;margin-bottom:2px;">
+      Procurement Type
+    </div>
+    <div class="tab-row" id="type-tabs">
+      <button class="ttab type-tab" data-tab="all-types" aria-selected="true" style="padding:8px 14px;border:none;cursor:pointer;font-size:13px;font-weight:500;border-radius:8px;white-space:nowrap;transition:all .15s;">All Types <span class="tcnt" style="font-size:11px;padding:1px 6px;border-radius:10px;margin-left:4px;font-weight:700;">11</span></button>
+<button class="ttab type-tab" data-tab="RFP" aria-selected="false" style="padding:8px 14px;border:none;cursor:pointer;font-size:13px;font-weight:500;border-radius:8px;white-space:nowrap;transition:all .15s;">RFP <span class="tcnt" style="font-size:11px;padding:1px 6px;border-radius:10px;margin-left:4px;font-weight:700;">0</span></button>
+<button class="ttab type-tab" data-tab="RFQ" aria-selected="false" style="padding:8px 14px;border:none;cursor:pointer;font-size:13px;font-weight:500;border-radius:8px;white-space:nowrap;transition:all .15s;">RFQ <span class="tcnt" style="font-size:11px;padding:1px 6px;border-radius:10px;margin-left:4px;font-weight:700;">0</span></button>
+<button class="ttab type-tab" data-tab="RFI" aria-selected="false" style="padding:8px 14px;border:none;cursor:pointer;font-size:13px;font-weight:500;border-radius:8px;white-space:nowrap;transition:all .15s;">RFI <span class="tcnt" style="font-size:11px;padding:1px 6px;border-radius:10px;margin-left:4px;font-weight:700;">0</span></button>
+<button class="ttab type-tab" data-tab="EOI" aria-selected="false" style="padding:8px 14px;border:none;cursor:pointer;font-size:13px;font-weight:500;border-radius:8px;white-space:nowrap;transition:all .15s;">EOI <span class="tcnt" style="font-size:11px;padding:1px 6px;border-radius:10px;margin-left:4px;font-weight:700;">0</span></button>
+<button class="ttab type-tab" data-tab="Tender" aria-selected="false" style="padding:8px 14px;border:none;cursor:pointer;font-size:13px;font-weight:500;border-radius:8px;white-space:nowrap;transition:all .15s;">Tender <span class="tcnt" style="font-size:11px;padding:1px 6px;border-radius:10px;margin-left:4px;font-weight:700;">0</span></button>
+<button class="ttab type-tab" data-tab="Framework" aria-selected="false" style="padding:8px 14px;border:none;cursor:pointer;font-size:13px;font-weight:500;border-radius:8px;white-space:nowrap;transition:all .15s;">Framework <span class="tcnt" style="font-size:11px;padding:1px 6px;border-radius:10px;margin-left:4px;font-weight:700;">0</span></button>
+    </div>
+
+    <div class="tab-sep"></div>
+
+    <!-- Row 2: Domain / Category Tabs -->
+    <div style="font-size:10px;font-weight:700;color:#999;text-transform:uppercase;
+                letter-spacing:.07em;padding-top:6px;margin-bottom:2px;">
+      Domain
+    </div>
+    <div class="tab-row" id="domain-tabs">
+      <button class="ttab domain-tab" data-tab="all-domains" aria-selected="true" style="padding:6px 12px;border:none;cursor:pointer;font-size:12px;font-weight:500;border-radius:6px;white-space:nowrap;transition:all .15s;">All Domains <span class="tcnt" style="font-size:10px;padding:1px 5px;border-radius:8px;margin-left:3px;font-weight:700;">11</span></button>
+<button class="ttab domain-tab" data-tab="SAP" aria-selected="false" style="padding:6px 12px;border:none;cursor:pointer;font-size:12px;font-weight:500;border-radius:6px;white-space:nowrap;transition:all .15s;">SAP <span class="tcnt" style="font-size:10px;padding:1px 5px;border-radius:8px;margin-left:3px;font-weight:700;">4</span></button>
+<button class="ttab domain-tab" data-tab="HCM" aria-selected="false" style="padding:6px 12px;border:none;cursor:pointer;font-size:12px;font-weight:500;border-radius:6px;white-space:nowrap;transition:all .15s;">HCM <span class="tcnt" style="font-size:10px;padding:1px 5px;border-radius:8px;margin-left:3px;font-weight:700;">0</span></button>
+<button class="ttab domain-tab" data-tab="Analytics" aria-selected="false" style="padding:6px 12px;border:none;cursor:pointer;font-size:12px;font-weight:500;border-radius:6px;white-space:nowrap;transition:all .15s;">Analytics <span class="tcnt" style="font-size:10px;padding:1px 5px;border-radius:8px;margin-left:3px;font-weight:700;">4</span></button>
+<button class="ttab domain-tab" data-tab="AI-Automation" aria-selected="false" style="padding:6px 12px;border:none;cursor:pointer;font-size:12px;font-weight:500;border-radius:6px;white-space:nowrap;transition:all .15s;">AI & Auto <span class="tcnt" style="font-size:10px;padding:1px 5px;border-radius:8px;margin-left:3px;font-weight:700;">0</span></button>
+<button class="ttab domain-tab" data-tab="BPM" aria-selected="false" style="padding:6px 12px;border:none;cursor:pointer;font-size:12px;font-weight:500;border-radius:6px;white-space:nowrap;transition:all .15s;">BPM <span class="tcnt" style="font-size:10px;padding:1px 5px;border-radius:8px;margin-left:3px;font-weight:700;">0</span></button>
+<button class="ttab domain-tab" data-tab="Enterprise-Arch" aria-selected="false" style="padding:6px 12px;border:none;cursor:pointer;font-size:12px;font-weight:500;border-radius:6px;white-space:nowrap;transition:all .15s;">Enterprise Arch <span class="tcnt" style="font-size:10px;padding:1px 5px;border-radius:8px;margin-left:3px;font-weight:700;">0</span></button>
+<button class="ttab domain-tab" data-tab="Cloud" aria-selected="false" style="padding:6px 12px;border:none;cursor:pointer;font-size:12px;font-weight:500;border-radius:6px;white-space:nowrap;transition:all .15s;">Cloud <span class="tcnt" style="font-size:10px;padding:1px 5px;border-radius:8px;margin-left:3px;font-weight:700;">0</span></button>
+<button class="ttab domain-tab" data-tab="Change-Mgmt" aria-selected="false" style="padding:6px 12px;border:none;cursor:pointer;font-size:12px;font-weight:500;border-radius:6px;white-space:nowrap;transition:all .15s;">Change Mgmt <span class="tcnt" style="font-size:10px;padding:1px 5px;border-radius:8px;margin-left:3px;font-weight:700;">0</span></button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════  MAIN CONTENT  ═══════════════ -->
+<div class="body-wrap">
+
+  <!-- FTA Alert (shown when FTA tenders exist) -->
+  
+      <div class="fta-banner">
+        <div class="fta-banner-title">&#9889; HIGH PRIORITY — Federal Tax Authority (FTA) Tenders Detected</div>
+        <div class="fta-banner-sub">
+          5 FTA opportunity/ies found. Full access requires supplier registration at
+          <a href="https://procurement.gov.ae"
+             style="color:#B91C1C;font-weight:600;">
+             procurement.gov.ae
+          </a>
+        </div>
+      </div>
+    
+  <!-- Active filter display -->
+
+  <!-- Active filter display -->
+  <div id="filter-bar" style="display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap;">
+    <span style="font-size:12px;color:#888;">Showing:</span>
+    <span id="filter-label-type"  style="background:#0F3460;color:#fff;font-size:11px;padding:3px 10px;border-radius:20px;font-weight:600;">All Types</span>
+    <span style="font-size:12px;color:#bbb;">&times;</span>
+    <span id="filter-label-domain" style="background:#0F3460;color:#fff;font-size:11px;padding:3px 10px;border-radius:20px;font-weight:600;">All Domains</span>
+    <span id="result-count" style="margin-left:auto;font-size:12px;color:#888;"></span>
+  </div>
+
+  <!-- Tender Cards Container -->
+  <div id="cards-container">
+    
+<div class="tcard"
+     data-type=""
+     data-cats="A I - and - I n t e l l i g e n t - A u t o m a t i o n"
+     data-priority="LOW"
+     style="background:#fff;border:1px solid #E8E8E8;border-left:4px solid #E53935;
+            border-radius:10px;padding:18px 20px 14px;margin-bottom:12px;
+            transition:box-shadow .15s;">
+  <!-- top row -->
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+    <div style="flex:1;min-width:0;">
+      <a href="https://www.scribd.com/document/694804899/Request-for-Tender-FTA-AI-Digital-Use-Case-v4-1F-2" target="_blank"
+         style="font-size:14.5px;font-weight:700;color:#111;text-decoration:none;line-height:1.45;
+                display:block;margin-bottom:4px;">
+        RFT for AI Solutions at Federal Tax Authority | PDF - Scribd<span style="background:#FCEBEB;color:#A32D2D;font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;margin-left:6px;">FTA</span>
+      </a>
+      <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:12px;color:#666;">
+        <span>🏛 RFT for AI Solutions at Federal Tax Authority | PDF - Scribd</span>
+        
+        <span>| Google Search</span>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0;">
+      <span style="background:#F4F1EC;color:#5C4A1E;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;"></span>
+      <span style="background:#FAEEDA;color:#BA7517;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;">UNKNOWN</span>
+    </div>
+  </div>
+
+  <!-- scope -->
+  <p style="font-size:13px;color:#444;line-height:1.6;margin:0 0 8px;">
+    The document is a request for tender from the Federal Tax Authority (FTA) in the UAE to implement two artificial intelligence/machine learning use case pilots. The first pilot is for Taxpayer Trend Analysis for Targeted Audits, which would analyze taxpayer data from multiple sources to identify trends in taxpayer behavior and provide insights to FTA for more informed, streamlined, and targeted audits. The second pilot is for Automated Tax Expenditure and Underreporting, which would identify unusual patterns in taxpayer spending compared to income and revenue in order to flag suspicious behaviors. The scope of work for both pilots involves gathering requirements, developing historical data models, validating risk indicators with FTA, testing and [...] ## Share this document Share on Facebook, opens a new window Share on LinkedIn, opens a new window Share with Email, opens mail client on Scribd&body=I’m reading Request_for_Tender_-_FTA_AI_Digital_Use_Case_v4.1F (2) on Scribd: https%3A%2F%2Fwww.scribd.com%2Fdocument%2F694804899%2FRequest-for-Tender-FTA-AI-Digital-Use-Case-v4-1F-2) Millions of documents at your fingertips, ad-free Subscribe with a free trial [...] 0 ratings0% found this document useful (0 votes) 435 views18 pages RFT for AI Solutions at Federal Tax Authority The document is a request for tender from the Federal Tax Authority (FTA) in the UAE to implement two artificial intelligence/machine learning use case pilots. The first pilot is for Taxpa… ## Uploaded by shamalsaleem999 You are on page 1 18 1. ### Provides background context and the mission of the Federal Tax Authority and its IT strategy. 2. ### Outlines the tasks for the project including taxpayer analysis and the automation of tax-related processes. - Focuses on analyzing taxpayer data to identify patterns for audits and identify fraudulent behavior. [...] 9. ### Describes the required team qualifications, support expectations, and performance bond details.
+  </p>
+  <p style="font-size:12px;color:#2B5FA5;font-style:italic;margin:0 0 10px;">
+    &#10003; 
+  </p>
+
+  <!-- bottom row: tags | deadline | score | link -->
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:4px;">
+    <div style="flex:1;"><span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">A</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">I</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;"> </span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">&</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;"> </span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">I</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">n</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">t</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">e</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">l</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">l</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">i</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">g</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">e</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">n</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">t</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;"> </span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">A</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">u</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">t</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">o</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">m</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">a</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">t</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">i</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">o</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">n</span></div>
+    <div style="display:flex;align-items:center;gap:12px;flex-shrink:0;">
+      <div style="text-align:right;"><span style="color:#999;font-size:12px;">Deadline TBC</span></div>
+      <div style="display:flex;align-items:center;gap:5px;">
+        <span style="font-size:11px;color:#888;">Match</span>
+        <div><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#D8D8D8;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#D8D8D8;margin-right:2px;"></span></div>
+        <span style="font-size:12px;font-weight:700;color:#2B7CE9;">83</span>
+      </div>
+      <a href="https://www.scribd.com/document/694804899/Request-for-Tender-FTA-AI-Digital-Use-Case-v4-1F-2" target="_blank"
+         style="background:#0F3460;color:#fff;font-size:12px;font-weight:600;
+                padding:6px 14px;border-radius:6px;text-decoration:none;white-space:nowrap;">
+        View &#8594;
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="tcard"
+     data-type=""
+     data-cats="S A P"
+     data-priority="LOW"
+     style="background:#fff;border:1px solid #E8E8E8;border-left:4px solid #E53935;
+            border-radius:10px;padding:18px 20px 14px;margin-bottom:12px;
+            transition:box-shadow .15s;">
+  <!-- top row -->
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+    <div style="flex:1;min-width:0;">
+      <a href="https://www.dlapiper.com/insights/publications/gulf-tax-insights/2025/gulf-tax-insights-april-2025/federal-tax-authority-publishes-policy-on-issuing-tax-clarifications-and-directives" target="_blank"
+         style="font-size:14.5px;font-weight:700;color:#111;text-decoration:none;line-height:1.45;
+                display:block;margin-bottom:4px;">
+        UAE Federal Tax Authority publishes policy on issuing tax clarifications and directives | DLA Piper<span style="background:#FCEBEB;color:#A32D2D;font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;margin-left:6px;">FTA</span>
+      </a>
+      <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:12px;color:#666;">
+        <span>🏛 UAE Federal Tax Authority publishes policy on issuing tax clarifications and directives | DLA Piper</span>
+        
+        <span>| Google Search</span>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0;">
+      <span style="background:#F4F1EC;color:#5C4A1E;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;"></span>
+      <span style="background:#FAEEDA;color:#BA7517;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;">UNKNOWN</span>
+    </div>
+  </div>
+
+  <!-- scope -->
+  <p style="font-size:13px;color:#444;line-height:1.6;margin:0 0 8px;">
+    Input tax apportionment Whilst the VAT Law establishes certain mechanisms to determine the amount of recoverable input VAT which relates to goods or services which are only partly used in making taxable supplies (i.e., only partly recoverable), it also allows the taxpayer to propose an alternative method which needs to be approved by the FTA. Such an alternative method should be requested from the FTA, which will review the application provided certain requirements are met. [...] If the FTA approves the alternative method, the Decision clarifies that (i) it will be effective from the first tax period beginning after the issuance of the decision and (ii) if approved, the alternative mechanism shall be used by the taxpayer for a period of two to four years, depending on the specific method approved. From a procedural perspective, the Decision highlights the same considerations as previously referred to in the Private Clarifications section. Advanced Pricing Agreements Under the UAE Corporate Income Tax (CIT) Law, a taxpayer can make a request to the FTA to conclude an APA regarding a specific transaction carried out by the taxpayer. [...] On 19 February 2025, the FTA issued Decision No. (2) of 2025 on the Authority's Policy on issuing Clarifications and Directives, effective 1 March 2025, whereby the general framework for the procedures for issuing the mentioned instruments is established. We have included below the main considerations from the Decision with regard to each of the mechanisms that the FTA has at its disposal. ##### Clarifications Private Clarifications Private clarifications are meant to clarify the tax treatment of a specific situation faced by a taxpayer. A private clarification responds to a request previously submitted by the taxpayer to the FTA through its portal. Such a request may be either accepted (if all the relevant requirements are met) or rejected (under certain circumstances) by the FTA. [...] © 2026 DLA Piper US Unsolicited e-mails and information sent to DLA Piper or the independent DLA Piper Relationship firms will not be considered confidential, may be disclosed to others, may not receive a response, and do not create a lawyer-client relationship with DLA Piper or any of the DLA Piper Relationship firms. Please do not include any confidential information in this message. Also, please note that our lawyers do not seek to practice law in any jurisdiction in which they are not properly permitted to do so.
+  </p>
+  <p style="font-size:12px;color:#2B5FA5;font-style:italic;margin:0 0 10px;">
+    &#10003; 
+  </p>
+
+  <!-- bottom row: tags | deadline | score | link -->
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:4px;">
+    <div style="flex:1;"><span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">S</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">A</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">P</span></div>
+    <div style="display:flex;align-items:center;gap:12px;flex-shrink:0;">
+      <div style="text-align:right;"><span style="color:#999;font-size:12px;">Deadline TBC</span></div>
+      <div style="display:flex;align-items:center;gap:5px;">
+        <span style="font-size:11px;color:#888;">Match</span>
+        <div><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#D8D8D8;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#D8D8D8;margin-right:2px;"></span></div>
+        <span style="font-size:12px;font-weight:700;color:#2B7CE9;">80</span>
+      </div>
+      <a href="https://www.dlapiper.com/insights/publications/gulf-tax-insights/2025/gulf-tax-insights-april-2025/federal-tax-authority-publishes-policy-on-issuing-tax-clarifications-and-directives" target="_blank"
+         style="background:#0F3460;color:#fff;font-size:12px;font-weight:600;
+                padding:6px 14px;border-radius:6px;text-decoration:none;white-space:nowrap;">
+        View &#8594;
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="tcard"
+     data-type=""
+     data-cats="A I - and - I n t e l l i g e n t - A u t o m a t i o n"
+     data-priority="LOW"
+     style="background:#fff;border:1px solid #E8E8E8;border-left:4px solid #E53935;
+            border-radius:10px;padding:18px 20px 14px;margin-bottom:12px;
+            transition:box-shadow .15s;">
+  <!-- top row -->
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+    <div style="flex:1;min-width:0;">
+      <a href="https://tax.gov.ae/en/emaratax/process.key.message/apply.for.a.refund.aspx" target="_blank"
+         style="font-size:14.5px;font-weight:700;color:#111;text-decoration:none;line-height:1.45;
+                display:block;margin-bottom:4px;">
+        Federal Tax Authority - Using EmaraTax…<span style="background:#FCEBEB;color:#A32D2D;font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;margin-left:6px;">FTA</span>
+      </a>
+      <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:12px;color:#666;">
+        <span>🏛 Federal Tax Authority - Using EmaraTax…</span>
+        
+        <span>| Google Search</span>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0;">
+      <span style="background:#F4F1EC;color:#5C4A1E;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;"></span>
+      <span style="background:#FAEEDA;color:#BA7517;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;">UNKNOWN</span>
+    </div>
+  </div>
+
+  <!-- scope -->
+  <p style="font-size:13px;color:#444;line-height:1.6;margin:0 0 8px;">
+    #### Do you have a question? Please check the FAQs page to see if the answer is already there. If you cannot find the answer you need, you can post a new question. We will endeavour to answer it quickly and add it to the EmaraTax FAQs if necessary. We will continue to update the EmaraTax microsite with more information as required. You can help us improve by providing your feedback about your experience. FTA Mystery Shopper Application Java Adobe Excel Word eGovernment Tawasul Digital Tax Stamps App UAE Legislation iOS Android [...] We have introduced some significant enhancements in this area to help taxpayers. If you are registered for VAT or Excise Tax You can now submit one consolidated refund request for all eligible credit balances for each tax type for multiple tax periods. All evidence supporting your refund request can also be submitted online together with your claim. If you are a home builder The process of submitting and tracking the status of your refund application online has been further enhanced. Details of how to submit a refund request here. If you are an accredited Foreign Mission or Foreign Diplomat You can now submit refund requests on EmaraTax and track their status real-time. Details of how to manage your account and submit a refund request will be provided directly to you. [...] # Apply for a refund #### EmaraTax is now live Go to to access the FTA’s online services. This web address will remain unchanged even after the transition to EmaraTax. This dedicated microsite contains important information about EmaraTax and is intended to help you use the new platform. More content will be added over time. #### Remember to keep submitting refund requests Please keep submitting any refund requests. All your information including pending refund requests will be shown in EmaraTax. Any important updates relating to the submission of a refund request will be communicated here, on our social media channels, or through email. #### Important enhancements have been made to the way you apply for a refund [...] If you construct or operate a Mosque You will be able to submit refund requests on EmaraTax and track their status real-time. To do so, you will need to create a new user account in EmaraTax. If you are a Business Visitor The process of submitting and tracking the status of your refund application online has been further enhanced. Details of how to submit a refund request here. #### EmaraTax refunds are integrated with the UAE banking system All UAE beneficiary account details will be auto-validated by EmaraTax before the payment of a refund, making the process of paying refunds both faster and more secure. #### Do you have a question?
+  </p>
+  <p style="font-size:12px;color:#2B5FA5;font-style:italic;margin:0 0 10px;">
+    &#10003; 
+  </p>
+
+  <!-- bottom row: tags | deadline | score | link -->
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:4px;">
+    <div style="flex:1;"><span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">A</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">I</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;"> </span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">&</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;"> </span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">I</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">n</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">t</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">e</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">l</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">l</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">i</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">g</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">e</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">n</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">t</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;"> </span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">A</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">u</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">t</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">o</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">m</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">a</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">t</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">i</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">o</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">n</span></div>
+    <div style="display:flex;align-items:center;gap:12px;flex-shrink:0;">
+      <div style="text-align:right;"><span style="color:#999;font-size:12px;">Deadline TBC</span></div>
+      <div style="display:flex;align-items:center;gap:5px;">
+        <span style="font-size:11px;color:#888;">Match</span>
+        <div><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#D8D8D8;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#D8D8D8;margin-right:2px;"></span></div>
+        <span style="font-size:12px;font-weight:700;color:#2B7CE9;">80</span>
+      </div>
+      <a href="https://tax.gov.ae/en/emaratax/process.key.message/apply.for.a.refund.aspx" target="_blank"
+         style="background:#0F3460;color:#fff;font-size:12px;font-weight:600;
+                padding:6px 14px;border-radius:6px;text-decoration:none;white-space:nowrap;">
+        View &#8594;
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="tcard"
+     data-type=""
+     data-cats="S A P"
+     data-priority="LOW"
+     style="background:#fff;border:1px solid #E8E8E8;border-left:4px solid #E53935;
+            border-radius:10px;padding:18px 20px 14px;margin-bottom:12px;
+            transition:box-shadow .15s;">
+  <!-- top row -->
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+    <div style="flex:1;min-width:0;">
+      <a href="https://www.lexology.com/library/detail.aspx?g=9b3797d5-d367-4f3f-8d5c-42591eeb0f4a" target="_blank"
+         style="font-size:14.5px;font-weight:700;color:#111;text-decoration:none;line-height:1.45;
+                display:block;margin-bottom:4px;">
+        UAE Federal Tax Authority releases Tax Procedures Guide on ...<span style="background:#FCEBEB;color:#A32D2D;font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;margin-left:6px;">FTA</span>
+      </a>
+      <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:12px;color:#666;">
+        <span>🏛 UAE Federal Tax Authority releases Tax Procedures Guide on ...</span>
+        
+        <span>| Google Search</span>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0;">
+      <span style="background:#F4F1EC;color:#5C4A1E;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;"></span>
+      <span style="background:#FAEEDA;color:#BA7517;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;">UNKNOWN</span>
+    </div>
+  </div>
+
+  <!-- scope -->
+  <p style="font-size:13px;color:#444;line-height:1.6;margin:0 0 8px;">
+    The Federal Tax Authority (FTA) has released Tax Procedures Guide on Private Clarifications (TPGPC1), which provides further guidance on the
+  </p>
+  <p style="font-size:12px;color:#2B5FA5;font-style:italic;margin:0 0 10px;">
+    &#10003; 
+  </p>
+
+  <!-- bottom row: tags | deadline | score | link -->
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:4px;">
+    <div style="flex:1;"><span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">S</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">A</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">P</span></div>
+    <div style="display:flex;align-items:center;gap:12px;flex-shrink:0;">
+      <div style="text-align:right;"><span style="color:#999;font-size:12px;">Deadline TBC</span></div>
+      <div style="display:flex;align-items:center;gap:5px;">
+        <span style="font-size:11px;color:#888;">Match</span>
+        <div><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#D8D8D8;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#D8D8D8;margin-right:2px;"></span></div>
+        <span style="font-size:12px;font-weight:700;color:#2B7CE9;">79</span>
+      </div>
+      <a href="https://www.lexology.com/library/detail.aspx?g=9b3797d5-d367-4f3f-8d5c-42591eeb0f4a" target="_blank"
+         style="background:#0F3460;color:#fff;font-size:12px;font-weight:600;
+                padding:6px 14px;border-radius:6px;text-decoration:none;white-space:nowrap;">
+        View &#8594;
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="tcard"
+     data-type=""
+     data-cats="S A P"
+     data-priority="LOW"
+     style="background:#fff;border:1px solid #E8E8E8;border-left:4px solid #E53935;
+            border-radius:10px;padding:18px 20px 14px;margin-bottom:12px;
+            transition:box-shadow .15s;">
+  <!-- top row -->
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+    <div style="flex:1;min-width:0;">
+      <a href="https://www.instagram.com/p/DTP5NFtCpr5/" target="_blank"
+         style="font-size:14.5px;font-weight:700;color:#111;text-decoration:none;line-height:1.45;
+                display:block;margin-bottom:4px;">
+        The Federal Tax Authority (FTA) has published a new Value Added ...<span style="background:#FCEBEB;color:#A32D2D;font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;margin-left:6px;">FTA</span>
+      </a>
+      <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:12px;color:#666;">
+        <span>🏛 The Federal Tax Authority (FTA) has published a new Value Added ...</span>
+        
+        <span>| Google Search</span>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0;">
+      <span style="background:#F4F1EC;color:#5C4A1E;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;"></span>
+      <span style="background:#FAEEDA;color:#BA7517;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;">UNKNOWN</span>
+    </div>
+  </div>
+
+  <!-- scope -->
+  <p style="font-size:13px;color:#444;line-height:1.6;margin:0 0 8px;">
+    The Federal Tax Authority (FTA) has published a new Value Added Tax Guide on the Profit Margin Scheme, providing clarity on its application,
+  </p>
+  <p style="font-size:12px;color:#2B5FA5;font-style:italic;margin:0 0 10px;">
+    &#10003; 
+  </p>
+
+  <!-- bottom row: tags | deadline | score | link -->
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:4px;">
+    <div style="flex:1;"><span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">S</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">A</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">P</span></div>
+    <div style="display:flex;align-items:center;gap:12px;flex-shrink:0;">
+      <div style="text-align:right;"><span style="color:#999;font-size:12px;">Deadline TBC</span></div>
+      <div style="display:flex;align-items:center;gap:5px;">
+        <span style="font-size:11px;color:#888;">Match</span>
+        <div><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#D8D8D8;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#D8D8D8;margin-right:2px;"></span></div>
+        <span style="font-size:12px;font-weight:700;color:#2B7CE9;">79</span>
+      </div>
+      <a href="https://www.instagram.com/p/DTP5NFtCpr5/" target="_blank"
+         style="background:#0F3460;color:#fff;font-size:12px;font-weight:600;
+                padding:6px 14px;border-radius:6px;text-decoration:none;white-space:nowrap;">
+        View &#8594;
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="tcard"
+     data-type=""
+     data-cats="A n a l y t i c s"
+     data-priority="LOW"
+     style="background:#fff;border:1px solid #E8E8E8;border-left:4px solid #FB8C00;
+            border-radius:10px;padding:18px 20px 14px;margin-bottom:12px;
+            transition:box-shadow .15s;">
+  <!-- top row -->
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+    <div style="flex:1;min-width:0;">
+      <a href="https://www.etechnoforte.com/solutions/business-analytics-and-business-intelligence-solutions/" target="_blank"
+         style="font-size:14.5px;font-weight:700;color:#111;text-decoration:none;line-height:1.45;
+                display:block;margin-bottom:4px;">
+        Business Intelligence and Analytics UAE | BI Services - eTechnoforte
+      </a>
+      <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:12px;color:#666;">
+        <span>🏛 Business Intelligence and Analytics UAE | BI Services - eTechnoforte</span>
+        
+        <span>| Google Search</span>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0;">
+      <span style="background:#F4F1EC;color:#5C4A1E;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;"></span>
+      <span style="background:#FAEEDA;color:#BA7517;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;">UNKNOWN</span>
+    </div>
+  </div>
+
+  <!-- scope -->
+  <p style="font-size:13px;color:#444;line-height:1.6;margin:0 0 8px;">
+    Business Intelligence and Analytics are terms used to describe the procedures, methods, and equipment that are used by organisations to gather, examine, and decipher data in order to obtain knowledge, create wise judgements, and accomplish corporate goals. Organisations can leverage useful information produced by business analytics & business intelligence software to improve strategic planning, streamline operations, and spot growth possibilities. [...] Empower your enterprise with cutting-edge Data Warehousing and Data Storage services. Leveraging industry-leading platforms like DataBricks, OneLake, and Snowflake, we provide scalable and secure solutions for all your data management needs. Our expertise ensures optimized storage, enhanced query performance, and seamless integration, allowing your business to harness the full power of big data analytics and drive transformative outcomes. ## #DataInsights #DataVisualization Services using #PowerBI, #Tableau, #Qlik, #Qliksense and more [...] Data from many sources, including internal transactional systems, external data sources, and third-party data providers, is frequently used in business intelligence and analytics. Through the use of data modelling, data integration, and data cleaning processes, this data is transformed into information. After the data has been prepared, it can be analysed and visualised using a variety of analytical approaches, including advanced analytics, reporting, dashboards, and data visualisation. Business intelligence and analytics [...] Unlock the potential of your raw data with our advanced Data Extraction and Data Ingestion services. Utilizing robust technologies such as Python, Kafka, and SSIS, we seamlessly integrate and transform diverse data sources into a unified stream of actionable insights. Our solutions ensure high efficiency, scalability, and real-time processing, empowering your organization to make data-driven decisions with precision and agility. ## #DataWarehousing #Data Storage Services using products like #DataBricks, #OneLake, #Snowflake and more
+  </p>
+  <p style="font-size:12px;color:#2B5FA5;font-style:italic;margin:0 0 10px;">
+    &#10003; 
+  </p>
+
+  <!-- bottom row: tags | deadline | score | link -->
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:4px;">
+    <div style="flex:1;"><span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">A</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">n</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">a</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">l</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">y</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">t</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">i</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">c</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">s</span></div>
+    <div style="display:flex;align-items:center;gap:12px;flex-shrink:0;">
+      <div style="text-align:right;"><span style="color:#999;font-size:12px;">Deadline TBC</span></div>
+      <div style="display:flex;align-items:center;gap:5px;">
+        <span style="font-size:11px;color:#888;">Match</span>
+        <div><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#D8D8D8;margin-right:2px;"></span></div>
+        <span style="font-size:12px;font-weight:700;color:#2B7CE9;">88</span>
+      </div>
+      <a href="https://www.etechnoforte.com/solutions/business-analytics-and-business-intelligence-solutions/" target="_blank"
+         style="background:#0F3460;color:#fff;font-size:12px;font-weight:600;
+                padding:6px 14px;border-radius:6px;text-decoration:none;white-space:nowrap;">
+        View &#8594;
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="tcard"
+     data-type=""
+     data-cats="A n a l y t i c s"
+     data-priority="LOW"
+     style="background:#fff;border:1px solid #E8E8E8;border-left:4px solid #FB8C00;
+            border-radius:10px;padding:18px 20px 14px;margin-bottom:12px;
+            transition:box-shadow .15s;">
+  <!-- top row -->
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+    <div style="flex:1;min-width:0;">
+      <a href="https://www.niracore.com/top-data-analytics-companies-uae-2026/" target="_blank"
+         style="font-size:14.5px;font-weight:700;color:#111;text-decoration:none;line-height:1.45;
+                display:block;margin-bottom:4px;">
+        Top Data Analytics Companies in UAE 2026 | Top 10 - Niracore
+      </a>
+      <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:12px;color:#666;">
+        <span>🏛 Top Data Analytics Companies in UAE 2026 | Top 10 - Niracore</span>
+        
+        <span>| Google Search</span>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0;">
+      <span style="background:#F4F1EC;color:#5C4A1E;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;"></span>
+      <span style="background:#FAEEDA;color:#BA7517;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;">UNKNOWN</span>
+    </div>
+  </div>
+
+  <!-- scope -->
+  <p style="font-size:13px;color:#444;line-height:1.6;margin:0 0 8px;">
+    Working with the Top UAE Analytics Companies enables businesses to move beyond reports and toward intelligent, data-driven strategies. Whether you are a startup building your first BI dashboard or an enterprise modernizing legacy infrastructure, choosing the right partner can accelerate transformation dramatically. As AI and business intelligence become central to decision-making, the gap between data-driven businesses and their competitors will continue to widen. ### Final Thoughts The UAE’s analytics ecosystem is evolving rapidly, with companies adopting AI, automation, and realtime intelligence to stay ahead. The Top 10 Data Analytics Consulting Companies in UAE listed above represent leaders helping organizations unlock the full value of their data. [...] With strong expertise in AI-powered analytics, cloud platforms, and enterprise BI ecosystems, Niracore helps organizations improve decision-making speed, operational transparency, and longterm scalability. Their solutions are designed with security, performance, and growth in mind — making them a trusted partner for businesses undergoing digital transformation in the UAE. By combining technical excellence with strategic consulting, Niracore enables clients to move from data collection to measurable business outcomes faster. ### Take a look at our Power BI Dashboards Sales & Order Analysis Live Event Analysis Healthcare Analytics HR Analytics Patient Management Analytics Bank Loan Analytics Sales & Order Analysis #### Ready to turn your data into a strategic dashboard? [...] ### 7. Dotsquares []( Dotsquares delivers customizable analytics solutions for businesses seeking operational clarity. Their dashboards and reporting tools improve visibility while supporting growing data environments ### Key Services Flexible engagement models Integration-focused solutions Strong technical adaptability ### 8. Xicom Technologies []( Xicom Technologies specializes in cloud-centric analytics platforms that handle large datasets efficiently. Their predictive analytics capabilities help organizations improve operational precision. ### Key Services Data mining and predictive modeling Cloud-first analytics strategy Strong enterprise integrations ### 9. Usetech []( [...] These factors help identify firms delivering real business value not just technical execution. ### Top 10 Data Analytics Companies in UAE Transforming Industries ### 1. Niracore Niracore Niracore is an emerging name among the Top UAE Analytics Companies, known for delivering modern, scalable, and business-focused analytics solutions for startups and enterprises alike. The company specializes in transforming raw, fragmented data into actionable business intelligence through advanced dashboards, automated reporting, and intelligent data architecture.
+  </p>
+  <p style="font-size:12px;color:#2B5FA5;font-style:italic;margin:0 0 10px;">
+    &#10003; 
+  </p>
+
+  <!-- bottom row: tags | deadline | score | link -->
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:4px;">
+    <div style="flex:1;"><span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">A</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">n</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">a</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">l</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">y</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">t</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">i</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">c</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">s</span></div>
+    <div style="display:flex;align-items:center;gap:12px;flex-shrink:0;">
+      <div style="text-align:right;"><span style="color:#999;font-size:12px;">Deadline TBC</span></div>
+      <div style="display:flex;align-items:center;gap:5px;">
+        <span style="font-size:11px;color:#888;">Match</span>
+        <div><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#D8D8D8;margin-right:2px;"></span></div>
+        <span style="font-size:12px;font-weight:700;color:#2B7CE9;">86</span>
+      </div>
+      <a href="https://www.niracore.com/top-data-analytics-companies-uae-2026/" target="_blank"
+         style="background:#0F3460;color:#fff;font-size:12px;font-weight:600;
+                padding:6px 14px;border-radius:6px;text-decoration:none;white-space:nowrap;">
+        View &#8594;
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="tcard"
+     data-type=""
+     data-cats="H u m a n - C a p i t a l - M a n a g e m e n t"
+     data-priority="LOW"
+     style="background:#fff;border:1px solid #E8E8E8;border-left:4px solid #FB8C00;
+            border-radius:10px;padding:18px 20px 14px;margin-bottom:12px;
+            transition:box-shadow .15s;">
+  <!-- top row -->
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+    <div style="flex:1;min-width:0;">
+      <a href="https://www.tendersontime.com/uae-tenders/human-resource-tenders/" target="_blank"
+         style="font-size:14.5px;font-weight:700;color:#111;text-decoration:none;line-height:1.45;
+                display:block;margin-bottom:4px;">
+        UAE Human Resource Tenders, Bids & RFPs 2026
+      </a>
+      <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:12px;color:#666;">
+        <span>🏛 UAE Human Resource Tenders, Bids & RFPs 2026</span>
+        
+        <span>| Google Search</span>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0;">
+      <span style="background:#F4F1EC;color:#5C4A1E;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;"></span>
+      <span style="background:#FAEEDA;color:#BA7517;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;">UNKNOWN</span>
+    </div>
+  </div>
+
+  <!-- scope -->
+  <p style="font-size:13px;color:#444;line-height:1.6;margin:0 0 8px;">
+    Deadline: 31 May 2026 UAE Deadline: 31 May 2026 TOT Reference No.: 141368012 Recruitment Services Deadline: 01 Jun 2026 UAE Deadline: 01 Jun 2026 TOT Reference No.: 141368017 Hr Consultancy Deadline: 17 May 2026 UAE Deadline: 17 May 2026 TOT Reference No.: 141074705 Recruitment Services Deadline: 18 May 2026 UAE Deadline: 18 May 2026 TOT Reference No.: 141074708 Audit and Certification of Dm Management Systems in Accordance with In Deadline: 31 Mar 2026 UAE Deadline: 31 Mar 2026 TOT Reference No.: 137509471 For Human resource development Deadline: 17 Dec 2025 UAE Deadline: 17 Dec 2025 TOT Reference No.: 132011491 Inviting a Tender for a Project to Develop and Modernize the Human Resource Analysis Center in the General Administration of Water [...] Deadline: 20 Nov 2025 UAE Deadline: 20 Nov 2025 TOT Reference No.: 129989267 Inviting a Tender for a Project to Develop and Modernize the Human Resource Analysis Center in the General Administration of Water Deadline: 11 Nov 2025 UAE Deadline: 11 Nov 2025 TOT Reference No.: 129129607 Human Resource Automation Operations Deadline: 03 Jul 2025 UAE Deadline: 03 Jul 2025 TOT Reference No.: 121503042 Human Resource Automation Operations Deadline: 24 Jun 2025 UAE Deadline: 24 Jun 2025 TOT Reference No.: 120675118 Deadline: {{rowDetails.Bid\_Deadline\_1}} Deadline: {{rowDetails.Bid\_Deadline\_1}} {{rowDetails.Country\_Name}} Deadline: {{rowDetails.Bid\_Deadline\_1}} Deadline: {{rowDetails.Bid\_Deadline\_1}} TOT Reference No.: {{rowDetails.ID}} No Data Found..!! [...] ## REMINDER Your activation form is pending. Please submit it to start receiving email alerts. Change Password For better security, update the account password. ## Scheduled Server Upgrade Dear Users, We would like to inform you that our website is scheduled for a server migration on 17 May 2026 to improve overall performance, speed, stability, and user experience. During this maintenance activity, you may experience brief downtime or temporary interruptions in services. Our technical team is working to ensure a smooth transition with minimal impact. Thank you for your patience and understanding. Home » Uae Tenders » Sector Tenders » Human Resource Tenders # UAE Human Resource Tenders, Bids and RFP Hr Consultancy Deadline: 31 May 2026 UAE Deadline: 31 May 2026 [...] TOT Reference No.: {{rowDetails.ID}} No Data Found..!! AFRICA TENDERS AMERICAS TENDERS ## Browse Tenders Browse Tenders from below Sections Regions Countries geo-political funding agencies Sectors Indian states Indian cities purchasers Call Action ## Get A Callback Within 24 Hours Fill form below to get callback from Tender Experts. Captcha Captcha Thanks for contacting Tendersontime. Someone from our team will contact you within 24 Hrs. Something Went Wrong !! Please Try Again. Click button to send your details. Tenders On Time RFP (Request For Proposal) RFP (Request For Proposal) Quick Links Copyright © 2026 TendersOnTime. All Rights Reserved. Copyright © 2026 TendersOnTime. All Rights Reserved.
+  </p>
+  <p style="font-size:12px;color:#2B5FA5;font-style:italic;margin:0 0 10px;">
+    &#10003; 
+  </p>
+
+  <!-- bottom row: tags | deadline | score | link -->
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:4px;">
+    <div style="flex:1;"><span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">H</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">u</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">m</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">a</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">n</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;"> </span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">C</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">a</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">p</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">i</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">t</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">a</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">l</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;"> </span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">M</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">a</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">n</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">a</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">g</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">e</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">m</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">e</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">n</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">t</span></div>
+    <div style="display:flex;align-items:center;gap:12px;flex-shrink:0;">
+      <div style="text-align:right;"><span style="color:#999;font-size:12px;">Deadline TBC</span></div>
+      <div style="display:flex;align-items:center;gap:5px;">
+        <span style="font-size:11px;color:#888;">Match</span>
+        <div><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#D8D8D8;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#D8D8D8;margin-right:2px;"></span></div>
+        <span style="font-size:12px;font-weight:700;color:#2B7CE9;">82</span>
+      </div>
+      <a href="https://www.tendersontime.com/uae-tenders/human-resource-tenders/" target="_blank"
+         style="background:#0F3460;color:#fff;font-size:12px;font-weight:600;
+                padding:6px 14px;border-radius:6px;text-decoration:none;white-space:nowrap;">
+        View &#8594;
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="tcard"
+     data-type=""
+     data-cats="A n a l y t i c s"
+     data-priority="LOW"
+     style="background:#fff;border:1px solid #E8E8E8;border-left:4px solid #FB8C00;
+            border-radius:10px;padding:18px 20px 14px;margin-bottom:12px;
+            transition:box-shadow .15s;">
+  <!-- top row -->
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+    <div style="flex:1;min-width:0;">
+      <a href="https://www.linkedin.com/in/nard3uomar" target="_blank"
+         style="font-size:14.5px;font-weight:700;color:#111;text-decoration:none;line-height:1.45;
+                display:block;margin-bottom:4px;">
+        Nardeen Emad - Data Analytics & Business Intelligence - LinkedIn
+      </a>
+      <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:12px;color:#666;">
+        <span>🏛 Nardeen Emad - Data Analytics & Business Intelligence - LinkedIn</span>
+        
+        <span>| Google Search</span>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0;">
+      <span style="background:#F4F1EC;color:#5C4A1E;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;"></span>
+      <span style="background:#FAEEDA;color:#BA7517;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;">UNKNOWN</span>
+    </div>
+  </div>
+
+  <!-- scope -->
+  <p style="font-size:13px;color:#444;line-height:1.6;margin:0 0 8px;">
+    # Nardeen Emad Abu Dhabi Emirate, United Arab Emirates, AE 500 connections, 5112 followers ## About Data Analytics Lead Banking & Finance Industry BI & SQL Expert Dynamic and… ## Experience ### University of California San Diego University of California San Diego N/A - Present N/A ### N/A - Present N/A ## Education ### University of California San Diego N/A 2018 - 2018 None ### N/A N/A 2014 - 2018 None ## Publications N/A ## Honors & Awards N/A ## Certifications N/A ## Volunteering N/A ## Languages N/A ## Organizations N/A ## Activity - NEW ROLES - DUBAI! Our client is looking to build out nearly a full C-suite of exceptional leaders: Chief Legal Officer Chief Financial… Liked by Nardeen Emad View Post Activity Image [...] ## People Also Viewed - Nourhan Walid (None) - - Alaa ElGed (None) - - Mina Saied (None) - - Dina Adel (None) - - Yehia Thabet (None) - - Mark Ghattas , Mba in progress (None) - - Mohamed Magdy Al Siqilli (None) - - Mai Nabih (None) - - Tarek Hassan (None) - - Rawan Ghobashy (None) - [...] - Python is a super powerful tool for Data Analysts. And if you already know SQL, it is even easier. I made this cheatsheet for you. So you go from… Liked by Nardeen Emad View Post Activity Image - Pandas is the backbone of data analysis 🐼 Here are 20 functions you should master: 𝟭. 𝗗𝗮𝘁𝗮 𝗘𝘅𝗽𝗹𝗼𝗿𝗮𝘁𝗶𝗼𝗻 df.head(n) → Displays the… Liked by Nardeen Emad View Post Activity Image - لسه بتتخانق على نشتغل من البيت ولا من الشركة؟ سمعت عن 996؟ شركات الذكاء الاصطناعي في أمريكا بدأت ترجع نظام 996، وبيتحول لترند حقيقي هناك. الموظف… Liked by Nardeen Emad View Post Activity Image - Data governance is often dismissed as red tape. In reality, it’s the backbone of trust, speed, and better decisions. What people think it is: →… Liked by Nardeen Emad View Post Activity Image [...] - Real life data can be very messy 😱 You usually don't deal with perfect datasets, clean, with perfect correlations. You need to remove the noise… Liked by Nardeen Emad View Post Activity Image - Not All “Data” Roles Are the Same — Let’s Decode the Difference! In today’s data-driven world, many people assume that Data Analyst, Data Scientist,… Liked by Nardeen Emad View Post Activity Image - 10 YouTube Channels Every Data Analyst & Data Scientist Should Follow in 2025-26 If you're serious about growing your data career, stop scrolling… Liked by Nardeen Emad View Post Activity Image
+  </p>
+  <p style="font-size:12px;color:#2B5FA5;font-style:italic;margin:0 0 10px;">
+    &#10003; 
+  </p>
+
+  <!-- bottom row: tags | deadline | score | link -->
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:4px;">
+    <div style="flex:1;"><span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">A</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">n</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">a</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">l</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">y</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">t</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">i</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">c</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">s</span></div>
+    <div style="display:flex;align-items:center;gap:12px;flex-shrink:0;">
+      <div style="text-align:right;"><span style="color:#999;font-size:12px;">Deadline TBC</span></div>
+      <div style="display:flex;align-items:center;gap:5px;">
+        <span style="font-size:11px;color:#888;">Match</span>
+        <div><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#D8D8D8;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#D8D8D8;margin-right:2px;"></span></div>
+        <span style="font-size:12px;font-weight:700;color:#2B7CE9;">81</span>
+      </div>
+      <a href="https://www.linkedin.com/in/nard3uomar" target="_blank"
+         style="background:#0F3460;color:#fff;font-size:12px;font-weight:600;
+                padding:6px 14px;border-radius:6px;text-decoration:none;white-space:nowrap;">
+        View &#8594;
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="tcard"
+     data-type=""
+     data-cats="A n a l y t i c s"
+     data-priority="LOW"
+     style="background:#fff;border:1px solid #E8E8E8;border-left:4px solid #FB8C00;
+            border-radius:10px;padding:18px 20px 14px;margin-bottom:12px;
+            transition:box-shadow .15s;">
+  <!-- top row -->
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+    <div style="flex:1;min-width:0;">
+      <a href="https://www.tenderspedia.com/country/uae-government-tenders-bids/" target="_blank"
+         style="font-size:14.5px;font-weight:700;color:#111;text-decoration:none;line-height:1.45;
+                display:block;margin-bottom:4px;">
+        1K+ UAE Government Tenders, Dubai Bids and Abu Dhabi RFPs
+      </a>
+      <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:12px;color:#666;">
+        <span>🏛 1K+ UAE Government Tenders, Dubai Bids and Abu Dhabi RFPs</span>
+        
+        <span>| Google Search</span>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0;">
+      <span style="background:#F4F1EC;color:#5C4A1E;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;"></span>
+      <span style="background:#FAEEDA;color:#BA7517;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;">UNKNOWN</span>
+    </div>
+  </div>
+
+  <!-- scope -->
+  <p style="font-size:13px;color:#444;line-height:1.6;margin:0 0 8px;">
+    The United Arab Emirates (UAE) is one of the fastest-growing and most dynamic public procurement markets in the Middle East. With billions of dollars invested annually in infrastructure, construction, oil & gas, smart cities, healthcare, IT and energy, the UAE offers a wide range of government tenders, RFPs, RFQs, bids, GPNs, BOQs and procurement opportunities for both local and international suppliers. [...] The UAE procurement system is highly digitalized and decentralized across federal and emirate-level authorities. Major procurement activities are conducted through advanced eProcurement portals such as the Digital Procurement Platform (DPP) by the Ministry of Finance, Dubai eSupply Portal and Abu Dhabi Government Procurement Gate. These platforms allow suppliers to access live tender notices, submit bids, track contract awards and manage procurement processes online. At TendersPedia.com, we bring you the latest active tenders, live notices for tenders, contract awards and procurement intelligence sourced from federal ministries, government departments, municipalities and public sector entities across Dubai, Abu Dhabi, Sharjah and other emirates. [...] RFP (Request for Proposal): Detailed project scope and evaluation criteria RFQ (Request for Quotation): Pricing-focused procurement opportunities ITT / Tender Documents: Technical and commercial bid requirements BOQ (Bill of Quantities): Cost breakdown for construction and engineering projects GPN (General Procurement Notice): Early-stage project announcements Compliance Documentation: Legal, financial and technical eligibility requirements ## UAE Tender Results & Contract Award Data The UAE procurement ecosystem emphasizes transparency and digital efficiency. TendersPedia provides access to contract award data and procurement analytics to support strategic bidding: [...] These platforms enable full digital procurement cycles including tender announcements, bid submissions, contract awards and supplier performance tracking, improving efficiency and transparency. ## Precision Bidding: Access Complete UAE Tender Documents & Specifications Winning UAE government contracts requires strict compliance with procurement regulations, technical specifications and commercial evaluation criteria. TendersPedia provides access to complete tender documentation for all active tenders and procurement notices:
+  </p>
+  <p style="font-size:12px;color:#2B5FA5;font-style:italic;margin:0 0 10px;">
+    &#10003; 
+  </p>
+
+  <!-- bottom row: tags | deadline | score | link -->
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:4px;">
+    <div style="flex:1;"><span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">A</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">n</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">a</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">l</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">y</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">t</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">i</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">c</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">s</span></div>
+    <div style="display:flex;align-items:center;gap:12px;flex-shrink:0;">
+      <div style="text-align:right;"><span style="color:#999;font-size:12px;">Deadline TBC</span></div>
+      <div style="display:flex;align-items:center;gap:5px;">
+        <span style="font-size:11px;color:#888;">Match</span>
+        <div><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#D8D8D8;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#D8D8D8;margin-right:2px;"></span></div>
+        <span style="font-size:12px;font-weight:700;color:#2B7CE9;">80</span>
+      </div>
+      <a href="https://www.tenderspedia.com/country/uae-government-tenders-bids/" target="_blank"
+         style="background:#0F3460;color:#fff;font-size:12px;font-weight:600;
+                padding:6px 14px;border-radius:6px;text-decoration:none;white-space:nowrap;">
+        View &#8594;
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="tcard"
+     data-type=""
+     data-cats="S A P"
+     data-priority="LOW"
+     style="background:#fff;border:1px solid #E8E8E8;border-left:4px solid #FB8C00;
+            border-radius:10px;padding:18px 20px 14px;margin-bottom:12px;
+            transition:box-shadow .15s;">
+  <!-- top row -->
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+    <div style="flex:1;min-width:0;">
+      <a href="https://ae.andersen.com/insights/Submission%20of%20a%20request%20for%20private%20clarification%20-%20User%20Manual.pdf" target="_blank"
+         style="font-size:14.5px;font-weight:700;color:#111;text-decoration:none;line-height:1.45;
+                display:block;margin-bottom:4px;">
+        [PDF] Submission of a request for private clarification User Manual
+      </a>
+      <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:12px;color:#666;">
+        <span>🏛 [PDF] Submission of a request for private clarification User Manual</span>
+        
+        <span>| Google Search</span>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0;">
+      <span style="background:#F4F1EC;color:#5C4A1E;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;"></span>
+      <span style="background:#FAEEDA;color:#BA7517;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;">UNKNOWN</span>
+    </div>
+  </div>
+
+  <!-- scope -->
+  <p style="font-size:13px;color:#444;line-height:1.6;margin:0 0 8px;">
+    Tax Authority Step Action (1) Enter the credit / debit / prepaid card details for the payment Step Action (1) Click on Pay Page 23 Submission of a request for Private clarification Federal Tax Authority Submission of clarification application. After your application is submitted successfully, a Reference Number is generated for your submitted application. Note this reference number for future communication with FTA. •Once the application is submitted, the FTA shall issue a decision, reject the application or request to resubmit the application and notify the applicant accordingly. •If the FTA requires any further details from you in order to assist with the verification of your application, you will receive an email notification setting out the information required from you. •When the FTA [...] Tax types this request is related to from the dropdown The service fee is calculated automatically based on the number of Tax types selected from the dropdown Page 13 Submission of a request for Private clarification Federal Tax Authority Step Action (1) Select whether the request is related to any of the previous clarifications issued by FTA Step Action (1) Provide the details of the estimated amount impacted in this clarification. Page 14 Submission of a request for Private clarification Federal Tax Authority Step Action (1) Provide the details of the transactions which is the involved with the subject of this clarification request and upload supporting documents. Step Action (1) Click on ‘Next step’ to navigate to the next section of the application. Page 15 Submission of a request for [...] Current section is highlighted in Blue and the completed sections are highlighted in green with a check The Federal Tax Authority offers a range of comprehensive and distinguished electronic services in order to provide the opportunity for taxpayers to benefit from these services in the best and simplest ways. To get more information on these services Click Here Page 4 Submission of a request for Private clarification Federal Tax Authority Submission of a request for Private Clarification Document Control Information............................................................................................................... 2 Annexure ......................................................................................................................................................... [...] services Step Action (1) Under “Other services” tab you can find Clarifications tile. Click ‘View All’ to initiate the application Page 8 Submission of a request for Private clarification Federal Tax Authority Clarifications applications Step Action (1) System will display the list of all the Clarification applications. In order to create a new application, please click 'New request'. Clarifications - Getting started guide Step Action (1) Read the instructions and guidelines carefully before starting the application and mark the checkbox to confirm Page 9 Submission of a request for Private clarification Federal Tax Authority Step Action (1) Click ‘Start’ to initiate the application for a Clarification. Applicant Details Step Action (1) Select the Tax Registration number from the dropdown
+  </p>
+  <p style="font-size:12px;color:#2B5FA5;font-style:italic;margin:0 0 10px;">
+    &#10003; 
+  </p>
+
+  <!-- bottom row: tags | deadline | score | link -->
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:4px;">
+    <div style="flex:1;"><span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">S</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">A</span> <span style="background:#EEE;color:#444;border:1px solid #CCC;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;display:inline-block;">P</span></div>
+    <div style="display:flex;align-items:center;gap:12px;flex-shrink:0;">
+      <div style="text-align:right;"><span style="color:#999;font-size:12px;">Deadline TBC</span></div>
+      <div style="display:flex;align-items:center;gap:5px;">
+        <span style="font-size:11px;color:#888;">Match</span>
+        <div><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2B7CE9;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#D8D8D8;margin-right:2px;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#D8D8D8;margin-right:2px;"></span></div>
+        <span style="font-size:12px;font-weight:700;color:#2B7CE9;">80</span>
+      </div>
+      <a href="https://ae.andersen.com/insights/Submission%20of%20a%20request%20for%20private%20clarification%20-%20User%20Manual.pdf" target="_blank"
+         style="background:#0F3460;color:#fff;font-size:12px;font-weight:600;
+                padding:6px 14px;border-radius:6px;text-decoration:none;white-space:nowrap;">
+        View &#8594;
+      </a>
+    </div>
+  </div>
+</div>
+  </div>
+
+  <!-- Empty state (hidden by default, shown by JS when no cards match) -->
+  <div id="empty-state" class="empty" style="display:none;">
+    <div style="font-size:40px;margin-bottom:12px;">&#128269;</div>
+    <div style="font-size:15px;font-weight:600;color:#888;">No tenders match this filter combination</div>
+    <div style="font-size:13px;color:#bbb;margin-top:6px;">Try selecting a different type or domain tab</div>
+  </div>
+
+  <!-- Portal Access Table -->
+  <div class="section-box" style="margin-top:28px;">
+    <div class="section-label">Official Procurement Portals — Monitor Daily</div>
+    <table class="portal-table">
+      <thead>
+        <tr><th>Portal</th><th>URL</th><th>Notes</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>UAE Digital Procurement Platform</strong></td>
+            <td><a href="https://procurement.gov.ae" target="_blank">procurement.gov.ae</a></td>
+            <td style="color:#666;">All federal entities incl. FTA — registration required</td></tr>
+        <tr style="background:#FAFBFC;"><td><strong>Ministry of Finance</strong></td>
+            <td><a href="https://mof.gov.ae/en/public-finance/government-procurement/current-business-opportunities/" target="_blank">mof.gov.ae/current-opportunities</a></td>
+            <td style="color:#666;">Public summary of live federal tenders</td></tr>
+        <tr><td><strong>Abu Dhabi Procurement Gate</strong></td>
+            <td><a href="https://www.adgpg.gov.ae/en/For-Suppliers/Public-Tenders" target="_blank">adgpg.gov.ae</a></td>
+            <td style="color:#666;">All Abu Dhabi government entities</td></tr>
+        <tr style="background:#FAFBFC;"><td><strong>Dubai eSupply</strong></td>
+            <td><a href="https://esupply.dubai.gov.ae" target="_blank">esupply.dubai.gov.ae</a></td>
+            <td style="color:#666;">40+ Dubai government entities</td></tr>
+        <tr><td><strong>FTA via GlobalTenders</strong></td>
+            <td><a href="https://www.globaltenders.com/latest-tenders/AE00444-federal-tax-authority" target="_blank">globaltenders.com/FTA</a></td>
+            <td style="color:#666;">Aggregator — some details need subscription</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Footer -->
+  <div style="text-align:center;padding:24px 0 8px;font-size:12px;color:#bbb;">
+    Scanned 10 portals &nbsp;+&nbsp; 22 precision search queries
+    &nbsp;&middot;&nbsp; Next scan: Tomorrow 8:00 PM GST
+    &nbsp;&middot;&nbsp; Recipient: alirihanster@gmail.com
+  </div>
+</div>
+
+<!-- ═══════════════  TAB JAVASCRIPT  ═══════════════ -->
+<script>
+(function() {
+
+  // ── Domain value map (tab-id → data-cats keyword) ──────────────────
+  const DOMAIN_MAP = {"all-domains": null, "SAP": "SAP", "HCM": "HCM", "Analytics": "Analytics", "AI-Automation": "AI\\-and\\-Automation", "BPM": "BPM", "Enterprise-Arch": "Enterprise\\-Arch", "Cloud": "Cloud\\-Transform", "Change-Mgmt": "Change\\-Management"};
+
+  // type and domain value of active tabs
+  let activeType   = null;   // null = all
+  let activeDomain = null;   // null = all
+
+  // ── Style helpers ───────────────────────────────────────────────────
+  function styleActive(btn) {
+    btn.style.background    = '#0F3460';
+    btn.style.color         = '#fff';
+    btn.style.boxShadow     = '0 2px 8px rgba(15,52,96,.25)';
+  }
+  function styleInactive(btn) {
+    btn.style.background    = 'transparent';
+    btn.style.color         = '#555';
+    btn.style.boxShadow     = 'none';
+  }
+
+  // ── Apply tab states on load ────────────────────────────────────────
+  document.querySelectorAll('.ttab').forEach(btn => {
+    if (btn.getAttribute('aria-selected') === 'true') styleActive(btn);
+    else styleInactive(btn);
+  });
+
+  // ── Tab click handler ───────────────────────────────────────────────
+  function onTabClick(btn, isType) {
+    const tabId = btn.getAttribute('data-tab');
+    const group = isType ? '.type-tab' : '.domain-tab';
+
+    // deactivate siblings
+    document.querySelectorAll(group).forEach(b => {
+      b.setAttribute('aria-selected','false');
+      styleInactive(b);
+    });
+    btn.setAttribute('aria-selected','true');
+    styleActive(btn);
+
+    if (isType) {
+      activeType   = (tabId === 'all-types') ? null : tabId;
+      document.getElementById('filter-label-type').textContent =
+        (tabId === 'all-types') ? 'All Types' : tabId;
+    } else {
+      activeDomain = (tabId === 'all-domains') ? null : DOMAIN_MAP[tabId];
+      document.getElementById('filter-label-domain').textContent =
+        btn.textContent.replace(/\d+/g,'').trim();
+    }
+    filterCards();
+  }
+
+  document.querySelectorAll('.type-tab'  ).forEach(b => b.addEventListener('click', () => onTabClick(b, true)));
+  document.querySelectorAll('.domain-tab').forEach(b => b.addEventListener('click', () => onTabClick(b, false)));
+
+  // ── Card filtering logic ────────────────────────────────────────────
+  function filterCards() {
+    const cards  = document.querySelectorAll('.tcard');
+    let visible  = 0;
+
+    cards.forEach(card => {
+      const cardType = card.getAttribute('data-type') || '';
+      const cardCats = card.getAttribute('data-cats') || '';
+
+      const typeMatch   = !activeType   || cardType === activeType;
+      const domainMatch = !activeDomain || cardCats.split(' ').some(c => c === activeDomain.replace(/ /g,'-').replace(/[.]/g,'').replace(/&/g,'and'));
+
+      if (typeMatch && domainMatch) {
+        card.style.display = '';
+        visible++;
+      } else {
+        card.style.display = 'none';
+      }
+    });
+
+    document.getElementById('result-count').textContent =
+      visible + ' tender' + (visible !== 1 ? 's' : '');
+    document.getElementById('empty-state').style.display =
+      visible === 0 ? 'block' : 'none';
+  }
+
+  // ── Initial filter run ──────────────────────────────────────────────
+  filterCards();
+
+})();
+</script>
+
+</body>
+</html>
